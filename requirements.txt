@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+alembic
+pydantic[email]
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+redis
+celery
+httpx
+grpcio
+grpcio-tools
+python-dotenv
+PyJWT>=2.8.0
