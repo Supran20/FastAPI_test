@@ -1,4 +1,4 @@
-"""create users and posts tables
+"""create users and posts tables with role column
 
 Revision ID: 0001_create_users_and_posts
 Revises: 
@@ -24,6 +24,7 @@ def upgrade() -> None:
         sa.Column("hashed_password", sa.String(length=255), nullable=False),
         sa.Column("is_active", sa.Boolean(), nullable=False, server_default=sa.sql.expression.true()),
         sa.Column("is_admin", sa.Boolean(), nullable=False, server_default=sa.sql.expression.false()),
+        sa.Column("role", sa.String(length=50), nullable=False, server_default="user"),  # Added role column
         sa.Column("created_at", sa.DateTime(), server_default=sa.func.now(), nullable=False),
         sa.Column("updated_at", sa.DateTime(), server_default=sa.func.now(), onupdate=sa.func.now(), nullable=False),
     )
